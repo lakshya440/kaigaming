@@ -1,0 +1,54 @@
+@media (prefers-reduced-motion: no-preference) {
+  .kai-motion > :is(.gc-page, .xp-page) {
+    animation: kai-page-enter 0.28s ease-out;
+  }
+  .kai-motion .kai-entered {
+    animation: kai-section-enter 0.45s cubic-bezier(0.2, 0.74, 0.25, 1)
+      var(--kai-stagger, 0ms) backwards;
+  }
+  .site-head nav.opened {
+    animation: kai-page-enter 0.18s ease-out;
+  }
+  .xp-action:active,
+  .kh-btn:active,
+  .nav-book:active {
+    transform: translateY(1px);
+  }
+  @supports (animation-timeline: view()) {
+    @media (min-width: 760px) {
+      .kai-motion .xp-feature > img {
+        animation: kai-image-drift linear both;
+        animation-timeline: view();
+        animation-range: entry 0% exit 100%;
+      }
+    }
+  }
+}
+@keyframes kai-section-enter {
+  from {
+    opacity: 0.72;
+    translate: 0 10px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes kai-page-enter {
+  from {
+    opacity: 0.85;
+    translate: 0 4px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes kai-image-drift {
+  from {
+    translate: 0 -8px;
+  }
+  to {
+    translate: 0 8px;
+  }
+}
